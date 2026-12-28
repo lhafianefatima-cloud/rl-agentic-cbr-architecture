@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://example.org",
+  "title": "ReverseLogisticsReturnCase",
+  "description": "Contrat de donnees ontologique pour un dossier de retour produit (donnees synthetiques uniquement, sans renseignement personnel).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "product_category",
+    "declared_condition",
+    "diagnostic_completed",
+    "completeness_score",
+    "estimated_residual_value_cad",
+    "estimated_repair_cost_cad",
+    "warranty_active",
+    "bayesian_state_probs",
+    "confidence_score",
+    "decision"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^RET-[0-9]{4}$",
+      "description": "Identifiant synthetique du dossier de retour."
+    },
+    "product_category": {
+      "type": "string",
+      "enum": [
+        "petit_electromenager",
+        "electronique_grand_public",
+        "outillage_electrique",
+        "equipement_reseau"
+      ]
+    },
+    "declared_condition": {
+      "type": "string",
+      "enum": ["neuf_ouvert", "bon_etat", "defectueux", "endommage", "inconnu"]
+    },
+    "defect_code": {
+      "type": ["string", "null"],
+      "description": "Code de panne standardise issu du referentiel ontologique."
+    },
+    "diagnostic_completed": {
+      "type": "boolean"
+    },
+    "completeness_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Proportion de champs critiques renseignes et coherents."
+    },
+    "estimated_residual_value_cad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimated_repair_cost_cad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimated_processing_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "environmental_recovery_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Score multicritere d'impact environnemental evite (1 = fort gain circulaire)."
+    },
+    "warranty_active": {
+      "type": "boolean"
+    },
+    "bayesian_state_probs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reutilisable", "reparable", "recyclable", "a_eliminer"],
+      "properties": {
+        "reutilisable": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reparable": { "type": "number", "minimum": 0, "maximum": 1 },
+        "recyclable": { "type": "number", "minimum": 0, "maximum": 1 },
+        "a_eliminer": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Niveau de confiance global issu du reseau bayesien."
+    },
+    "prometheus_role": {
+      "type": "string",
+      "enum": ["controle", "collecte", "tri", "traitement", "elimination"]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "remise_en_stock",
+        "reparation",
+        "recyclage",
+        "elimination",
+        "revue_humaine"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 10
+    }
+  }
+}
